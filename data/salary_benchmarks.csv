@@ -1,0 +1,44 @@
+title,level,location,base_min,base_median,base_max,total_comp_median,source_note
+Machine Learning Engineer,Entry (0-2 yrs),United States (national),105000,125000,145000,140000,Sample aggregate modeled on BLS OES 15-2051 + public H-1B disclosures 2025
+Machine Learning Engineer,Mid (3-5 yrs),United States (national),130000,155000,180000,185000,Sample aggregate modeled on BLS OES 15-2051 + public H-1B disclosures 2025
+Machine Learning Engineer,Senior (6-9 yrs),United States (national),160000,190000,225000,240000,Sample aggregate modeled on BLS OES 15-2051 + public H-1B disclosures 2025
+Machine Learning Engineer,Staff/Principal (10+ yrs),United States (national),195000,230000,275000,310000,Sample aggregate modeled on public H-1B disclosures 2025
+Machine Learning Engineer,Mid (3-5 yrs),San Francisco Bay Area,155000,185000,215000,235000,Sample aggregate; Bay Area premium ~20% over national
+Machine Learning Engineer,Senior (6-9 yrs),San Francisco Bay Area,190000,225000,265000,300000,Sample aggregate; Bay Area premium ~20% over national
+Machine Learning Engineer,Mid (3-5 yrs),"Dallas-Fort Worth, TX",120000,142000,165000,165000,Sample aggregate; TX metro ~8% below national tech hubs
+Machine Learning Engineer,Senior (6-9 yrs),"Dallas-Fort Worth, TX",148000,172000,200000,210000,Sample aggregate; TX metro ~8% below national tech hubs
+Generative AI Engineer,Mid (3-5 yrs),United States (national),140000,165000,195000,200000,Sample aggregate; GenAI premium ~8-12% over general MLE
+Generative AI Engineer,Senior (6-9 yrs),United States (national),170000,200000,240000,260000,Sample aggregate; GenAI premium ~8-12% over general MLE
+Generative AI Engineer,Staff/Principal (10+ yrs),United States (national),205000,245000,290000,330000,Sample aggregate; GenAI premium over general MLE
+AI/ML Engineer (Healthcare),Mid (3-5 yrs),United States (national),128000,150000,175000,175000,Sample aggregate; healthcare/payer sector
+AI/ML Engineer (Healthcare),Senior (6-9 yrs),United States (national),155000,180000,210000,220000,Sample aggregate; healthcare/payer sector
+Data Scientist,Entry (0-2 yrs),United States (national),90000,108000,125000,118000,Sample aggregate modeled on BLS OES 15-2051
+Data Scientist,Mid (3-5 yrs),United States (national),115000,135000,158000,155000,Sample aggregate modeled on BLS OES 15-2051
+Data Scientist,Senior (6-9 yrs),United States (national),140000,165000,195000,200000,Sample aggregate modeled on BLS OES 15-2051
+Data Scientist,Staff/Principal (10+ yrs),United States (national),170000,200000,240000,265000,Sample aggregate
+Data Engineer,Mid (3-5 yrs),United States (national),115000,138000,160000,158000,Sample aggregate modeled on public H-1B disclosures
+Data Engineer,Senior (6-9 yrs),United States (national),140000,165000,192000,205000,Sample aggregate modeled on public H-1B disclosures
+Software Engineer,Entry (0-2 yrs),United States (national),95000,115000,135000,130000,Sample aggregate modeled on BLS OES 15-1252
+Software Engineer,Mid (3-5 yrs),United States (national),120000,142000,168000,165000,Sample aggregate modeled on BLS OES 15-1252
+Software Engineer,Senior (6-9 yrs),United States (national),148000,175000,205000,220000,Sample aggregate modeled on BLS OES 15-1252
+Software Engineer,Staff/Principal (10+ yrs),United States (national),180000,215000,255000,290000,Sample aggregate
+Backend Engineer (Python),Mid (3-5 yrs),United States (national),118000,140000,165000,162000,Sample aggregate; Python backend roles
+Backend Engineer (Python),Senior (6-9 yrs),United States (national),145000,170000,200000,215000,Sample aggregate; Python backend roles
+Full Stack Engineer,Mid (3-5 yrs),United States (national),112000,135000,158000,155000,Sample aggregate
+Full Stack Engineer,Senior (6-9 yrs),United States (national),138000,162000,190000,200000,Sample aggregate
+MLOps Engineer,Mid (3-5 yrs),United States (national),125000,148000,172000,172000,Sample aggregate; MLOps/platform roles
+MLOps Engineer,Senior (6-9 yrs),United States (national),150000,178000,208000,220000,Sample aggregate; MLOps/platform roles
+AI Product Manager,Mid (3-5 yrs),United States (national),130000,155000,180000,190000,Sample aggregate
+AI Product Manager,Senior (6-9 yrs),United States (national),155000,185000,220000,240000,Sample aggregate
+Product Manager,Mid (3-5 yrs),United States (national),115000,138000,162000,165000,Sample aggregate
+Product Manager,Senior (6-9 yrs),United States (national),140000,168000,198000,215000,Sample aggregate
+Prompt Engineer / LLM Specialist,Mid (3-5 yrs),United States (national),125000,150000,180000,180000,Sample aggregate; emerging role band is wide
+Research Engineer (AI),Senior (6-9 yrs),United States (national),175000,210000,255000,290000,Sample aggregate; research labs pay above product orgs
+Solutions Architect (AI/Cloud),Senior (6-9 yrs),United States (national),150000,178000,210000,225000,Sample aggregate
+DevOps / Platform Engineer,Mid (3-5 yrs),United States (national),115000,138000,160000,158000,Sample aggregate
+DevOps / Platform Engineer,Senior (6-9 yrs),United States (national),142000,166000,195000,205000,Sample aggregate
+Data Analyst,Mid (3-5 yrs),United States (national),80000,95000,112000,102000,Sample aggregate modeled on BLS OES 15-2041
+Business Intelligence Engineer,Mid (3-5 yrs),United States (national),100000,118000,138000,132000,Sample aggregate
+Engineering Manager (ML),Manager (8+ yrs),United States (national),185000,220000,260000,300000,Sample aggregate
+Contract AI/ML Engineer (C2C),Senior (6-9 yrs),United States (national),75,90,110,0,Sample aggregate; hourly C2C rates in USD/hr not annual
+Contract AI/ML Engineer (W2 hourly),Senior (6-9 yrs),United States (national),65,78,95,0,Sample aggregate; hourly W2 rates in USD/hr not annual

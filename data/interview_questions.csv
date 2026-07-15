@@ -1,0 +1,43 @@
+role_family,category,question
+ml_engineer,technical,Explain the difference between fine-tuning and RAG. When would you choose one over the other for a production system?
+ml_engineer,technical,How do you evaluate the quality of a RAG pipeline? Walk me through the metrics you would track.
+ml_engineer,technical,How would you reduce hallucinations in an LLM-powered application that gives factual answers?
+ml_engineer,technical,Describe how you would design a vector search system for 100 million documents. What are the tradeoffs between HNSW and IVF indexes?
+ml_engineer,technical,What is the difference between prompt caching and semantic caching and when would you use each?
+ml_engineer,technical,How do you handle model drift in a deployed ML system? What monitoring would you set up?
+ml_engineer,technical,Explain attention in transformers to a non-technical stakeholder in under two minutes.
+ml_engineer,technical,Walk me through chunking strategies for RAG. How does chunk size affect retrieval precision and recall?
+ml_engineer,technical,How would you take an LLM feature from prototype to production serving 100K requests per day? Cover latency cost and reliability.
+ml_engineer,technical,Describe a time you had to optimize inference latency. What levers did you pull (batching quantization caching distillation)?
+ml_engineer,system_design,Design an AI agent that can answer questions over a company's internal documents. Cover ingestion retrieval orchestration and evaluation.
+ml_engineer,system_design,Design a real-time recommendation system. How do you balance freshness latency and cost?
+ml_engineer,system_design,Design a guardrails layer for an LLM chatbot in a regulated industry like healthcare.
+ml_engineer,behavioral,Tell me about a time an ML model you shipped underperformed in production. How did you diagnose and fix it?
+ml_engineer,behavioral,Describe a project where you had to convince stakeholders to adopt an ML solution. How did you communicate uncertainty?
+software_engineer,technical,Explain the difference between concurrency and parallelism. How does Python's GIL affect each?
+software_engineer,technical,How would you design an idempotent REST API for payment processing?
+software_engineer,technical,Walk me through what happens when you type a URL into a browser and press enter.
+software_engineer,technical,How do you approach debugging a memory leak in a long-running service?
+software_engineer,system_design,Design a URL shortener that handles 10K writes per second. Cover storage hashing and cache invalidation.
+software_engineer,system_design,Design a rate limiter for a public API. Compare token bucket and sliding window approaches.
+software_engineer,behavioral,Tell me about the most complex bug you ever fixed. How did you track it down?
+software_engineer,behavioral,Describe a time you disagreed with a teammate about a technical decision. How was it resolved?
+data_scientist,technical,How do you handle class imbalance in a classification problem? Compare at least three approaches.
+data_scientist,technical,Explain p-values and confidence intervals to a product manager deciding whether to ship an A/B test.
+data_scientist,technical,When would you use a causal inference method instead of an A/B test? Give a concrete example.
+data_scientist,behavioral,Tell me about a time your analysis changed a business decision. What made it persuasive?
+data_engineer,technical,Compare batch and streaming pipelines. When is streaming worth the added complexity?
+data_engineer,technical,How do you design a data model for a warehouse? Star schema vs wide tables — tradeoffs?
+data_engineer,system_design,Design an ingestion pipeline that lands 1TB of event data per day with exactly-once semantics.
+product_manager,product,How would you prioritize features for an AI assistant with limited engineering capacity?
+product_manager,product,A key metric dropped 15% week over week. Walk me through your investigation.
+product_manager,behavioral,Tell me about a product bet you made that failed. What did you learn?
+general,behavioral,Tell me about yourself. (Craft a 90-second narrative tailored to this role.)
+general,behavioral,Why do you want to work here? Why this role and this company specifically?
+general,behavioral,What is your greatest professional achievement? Quantify the impact.
+general,behavioral,Tell me about a time you had to learn a new technology quickly under deadline pressure.
+general,behavioral,Describe a situation where you took ownership beyond your job description.
+general,behavioral,Where do you see yourself in five years and how does this role fit that path?
+general,behavioral,Tell me about a time you received difficult feedback. How did you respond?
+general,behavioral,Describe a time you had to deliver results with ambiguous requirements. How did you create clarity?
+general,closing,What questions do you have for us? (Prepare 3 questions that show research into the company.)
