@@ -7,23 +7,25 @@
 <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
 <style>
   /* ---------- themes ---------- */
+  /* Dark — monochromatic deep sapphire, off-white text, gold + muted coral accents */
   :root, html[data-theme="dark"] {
-    --bg: #101322; --bg-blob1: rgba(255,122,89,.13); --bg-blob2: rgba(53,196,181,.12);
-    --panel: #181c2e; --panel2: #212640; --border: #2c3350;
-    --text: #eceef6; --muted: #99a0bd;
-    --accent: #ff7a59; --accent-deep: #e85c3a; --teal: #38c9b9; --gold: #ecb45e;
-    --good: #5fd08e; --warn: #ecb45e; --bad: #f07171;
-    --on-accent: #1b1206; --shadow: 0 10px 30px rgba(0,0,0,.45);
-    --pill-critical-bg: #47262a; --pill-important-bg: #453a22; --pill-nice-bg: #1f4030;
+    --bg: #0a1230; --bg-blob1: rgba(217,180,91,.12); --bg-blob2: rgba(72,110,201,.16);
+    --panel: #111c40; --panel2: #182652; --border: #27396e;
+    --text: #f2f0e9; --muted: #97a3c7;
+    --accent: #d9b45b; --accent-deep: #b8933d; --teal: #d98d7e; --gold: #e5c77e;
+    --good: #9dc4a8; --warn: #d9b45b; --bad: #d9776a;
+    --on-accent: #0a1230; --shadow: 0 10px 30px rgba(3,8,28,.55);
+    --pill-critical-bg: #3d2542; --pill-important-bg: #3a3156; --pill-nice-bg: #1f3a52;
   }
+  /* Light — soft pastels: pink, sky blue, mint green */
   html[data-theme="light"] {
-    --bg: #f7f2e9; --bg-blob1: rgba(217,109,69,.14); --bg-blob2: rgba(14,143,138,.12);
-    --panel: #fffdf8; --panel2: #f1ebdf; --border: #e2d9c8;
-    --text: #26232e; --muted: #6f6a7c;
-    --accent: #d96d45; --accent-deep: #b8532f; --teal: #0e8f8a; --gold: #c98f2d;
-    --good: #2f9e5f; --warn: #b57e1d; --bad: #c94f4f;
-    --on-accent: #fff8f2; --shadow: 0 10px 30px rgba(97,74,50,.16);
-    --pill-critical-bg: #f7ddd7; --pill-important-bg: #f3e8cd; --pill-nice-bg: #dcefe2;
+    --bg: #fdf4f7; --bg-blob1: rgba(240,166,196,.28); --bg-blob2: rgba(151,203,240,.30);
+    --panel: #ffffff; --panel2: #f0f7fc; --border: #ecdce6;
+    --accent: #e78bae; --accent-deep: #d06e97; --teal: #5a9fd6; --gold: #6cc6a1;
+    --text: #3d3344; --muted: #8b7f93;
+    --good: #4caf84; --warn: #c9973a; --bad: #d97288;
+    --on-accent: #462032; --shadow: 0 10px 30px rgba(180,140,170,.20);
+    --pill-critical-bg: #fbdde7; --pill-important-bg: #fdf0d8; --pill-nice-bg: #ddf3e8;
   }
 
   * { box-sizing: border-box; margin: 0; }
