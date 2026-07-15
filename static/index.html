@@ -6,92 +6,246 @@
 <title>AI Career Coach</title>
 <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
 <style>
-  :root {
-    --bg: #0f1117; --panel: #181b24; --panel2: #1f2330;
-    --text: #e8eaf0; --muted: #9aa1b5; --accent: #d97b4f; --accent2: #e8a87c;
-    --good: #5fb87a; --warn: #e0b354; --bad: #d96a6a; --border: #2a2f3f;
+  /* ---------- themes ---------- */
+  :root, html[data-theme="dark"] {
+    --bg: #101322; --bg-blob1: rgba(255,122,89,.13); --bg-blob2: rgba(53,196,181,.12);
+    --panel: #181c2e; --panel2: #212640; --border: #2c3350;
+    --text: #eceef6; --muted: #99a0bd;
+    --accent: #ff7a59; --accent-deep: #e85c3a; --teal: #38c9b9; --gold: #ecb45e;
+    --good: #5fd08e; --warn: #ecb45e; --bad: #f07171;
+    --on-accent: #1b1206; --shadow: 0 10px 30px rgba(0,0,0,.45);
+    --pill-critical-bg: #47262a; --pill-important-bg: #453a22; --pill-nice-bg: #1f4030;
   }
+  html[data-theme="light"] {
+    --bg: #f7f2e9; --bg-blob1: rgba(217,109,69,.14); --bg-blob2: rgba(14,143,138,.12);
+    --panel: #fffdf8; --panel2: #f1ebdf; --border: #e2d9c8;
+    --text: #26232e; --muted: #6f6a7c;
+    --accent: #d96d45; --accent-deep: #b8532f; --teal: #0e8f8a; --gold: #c98f2d;
+    --good: #2f9e5f; --warn: #b57e1d; --bad: #c94f4f;
+    --on-accent: #fff8f2; --shadow: 0 10px 30px rgba(97,74,50,.16);
+    --pill-critical-bg: #f7ddd7; --pill-important-bg: #f3e8cd; --pill-nice-bg: #dcefe2;
+  }
+
   * { box-sizing: border-box; margin: 0; }
-  body { font-family: Georgia, 'Times New Roman', serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-  header { padding: 28px 32px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-  header h1 { font-size: 26px; font-weight: 600; }
-  header h1 em { color: var(--accent); font-style: italic; }
-  header p { color: var(--muted); font-size: 14px; }
-  .layout { display: grid; grid-template-columns: 340px 1fr; gap: 0; min-height: calc(100vh - 80px); }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    transition: background .35s ease, color .35s ease;
+    position: relative; overflow-x: hidden;
+  }
+  /* decorative gradient blobs */
+  body::before, body::after {
+    content: ""; position: fixed; border-radius: 50%; filter: blur(70px);
+    z-index: 0; pointer-events: none; transition: background .35s ease;
+  }
+  body::before { width: 480px; height: 480px; top: -140px; right: -100px; background: var(--bg-blob1); }
+  body::after  { width: 420px; height: 420px; bottom: -160px; left: -120px; background: var(--bg-blob2); }
+  header, .layout { position: relative; z-index: 1; }
+
+  header {
+    padding: 24px 32px 16px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  header h1 { font-size: 26px; font-weight: 600; letter-spacing: .01em; }
+  header h1 em {
+    font-style: italic;
+    background: linear-gradient(100deg, var(--accent), var(--gold) 55%, var(--teal));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  header p { color: var(--muted); font-size: 14px; flex: 1; min-width: 200px; }
+
+  .theme-toggle {
+    border: 1px solid var(--border); background: var(--panel); color: var(--text);
+    border-radius: 999px; padding: 8px 16px; cursor: pointer;
+    font-family: inherit; font-size: 14px; display: flex; align-items: center; gap: 8px;
+    transition: transform .15s ease, box-shadow .2s ease;
+  }
+  .theme-toggle:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .theme-toggle .icon { font-size: 16px; display: inline-block; transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+  .theme-toggle:active .icon { transform: rotate(220deg); }
+
+  .layout { display: grid; grid-template-columns: 350px 1fr; min-height: calc(100vh - 78px); }
   @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
 
-  .sidebar { padding: 24px; border-right: 1px solid var(--border); background: var(--panel); }
-  .sidebar h2 { font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
-  .dropzone { border: 2px dashed var(--border); border-radius: 10px; padding: 22px; text-align: center; cursor: pointer; color: var(--muted); font-size: 14px; transition: border-color .2s; }
-  .dropzone:hover, .dropzone.drag { border-color: var(--accent); color: var(--text); }
+  /* ---------- sidebar ---------- */
+  .sidebar { padding: 24px; border-right: 1px solid var(--border); background: var(--panel); transition: background .35s ease; }
+  .step-label {
+    display: flex; align-items: center; gap: 10px; margin: 20px 0 10px;
+    font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700;
+  }
+  .step-label:first-child { margin-top: 0; }
+  .step-num {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    color: var(--on-accent); font-size: 13px; font-weight: 700;
+    display: grid; place-items: center;
+  }
+  .dropzone {
+    border: 2px dashed var(--border); border-radius: 12px; padding: 24px 16px;
+    text-align: center; cursor: pointer; color: var(--muted); font-size: 14px;
+    transition: border-color .2s, transform .15s ease, background .2s;
+    background: var(--panel2);
+  }
+  .dropzone:hover, .dropzone.drag { border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
   .dropzone.loaded { border-style: solid; border-color: var(--good); color: var(--good); }
-  textarea, input[type=text] { width: 100%; background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-family: inherit; font-size: 14px; resize: vertical; }
-  textarea:focus, input:focus { outline: none; border-color: var(--accent); }
-  #jd { height: 200px; margin-top: 8px; }
-  label { display: block; margin-top: 18px; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-  #location { margin-top: 8px; }
+  .dropzone .dz-icon { font-size: 26px; display: block; margin-bottom: 6px; }
+  .dropzone:hover .dz-icon { animation: bob 1s ease infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 
-  .main { padding: 24px 32px; overflow-x: hidden; }
-  .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
-  .tab { background: var(--panel); border: 1px solid var(--border); color: var(--muted); padding: 9px 18px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 14px; }
-  .tab.active { background: var(--accent); border-color: var(--accent); color: #14161d; font-weight: 700; }
+  textarea, input[type=text] {
+    width: 100%; background: var(--panel2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px;
+    font-family: inherit; font-size: 14px; resize: vertical;
+    transition: border-color .2s, box-shadow .2s, background .35s ease;
+  }
+  textarea:focus, input:focus {
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  #jd { height: 190px; }
+
+  /* ---------- main ---------- */
+  .main { padding: 24px 32px 48px; overflow-x: hidden; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+  .tab {
+    background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+    padding: 10px 18px; border-radius: 999px; cursor: pointer;
+    font-family: inherit; font-size: 14px; display: flex; align-items: center; gap: 7px;
+    transition: transform .15s ease, box-shadow .2s ease, background .2s, color .2s;
+  }
+  .tab:hover { transform: translateY(-2px); box-shadow: var(--shadow); color: var(--text); }
+  .tab.active {
+    background: linear-gradient(120deg, var(--accent), var(--accent-deep));
+    border-color: transparent; color: var(--on-accent); font-weight: 700;
+  }
   .panel { display: none; }
-  .panel.active { display: block; }
-  .runbtn { background: var(--accent); color: #14161d; border: none; padding: 11px 22px; border-radius: 8px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
-  .runbtn:hover { background: var(--accent2); }
-  .runbtn:disabled { opacity: .45; cursor: wait; }
-  .status { margin: 14px 0; color: var(--muted); font-style: italic; font-size: 14px; }
+  .panel.active { display: block; animation: fadein .35s ease; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .runbtn {
+    background: linear-gradient(120deg, var(--accent), var(--accent-deep));
+    color: var(--on-accent); border: none; padding: 12px 24px; border-radius: 10px;
+    font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+    transition: transform .15s ease, box-shadow .2s ease, filter .2s;
+  }
+  .runbtn:hover { transform: translateY(-2px); box-shadow: var(--shadow); filter: brightness(1.08); }
+  .runbtn:active { transform: translateY(0); }
+  .runbtn:disabled { opacity: .5; cursor: wait; transform: none; box-shadow: none; }
+
+  .status { margin: 14px 0; color: var(--muted); font-style: italic; font-size: 14px; min-height: 20px; }
+  .status .dots::after { content: ""; animation: dots 1.4s steps(4,end) infinite; }
+  @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
   .error { color: var(--bad); font-style: normal; }
 
-  .result { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 22px 26px; margin-top: 14px; line-height: 1.65; font-size: 15px; }
-  .result h1, .result h2, .result h3 { margin: 18px 0 8px; color: var(--accent2); }
+  .result {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 24px 28px; margin-top: 14px; line-height: 1.65; font-size: 15px;
+    box-shadow: var(--shadow); animation: fadein .45s ease;
+    transition: background .35s ease;
+  }
+  .result h1, .result h2, .result h3 { margin: 18px 0 8px; color: var(--accent); }
+  .result h3 { border-bottom: 1px solid var(--border); padding-bottom: 4px; }
   .result ul, .result ol { padding-left: 22px; margin: 8px 0; }
-  .result code { background: var(--panel2); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
-  .result blockquote { border-left: 3px solid var(--accent); padding-left: 12px; color: var(--muted); margin: 8px 0; }
+  .result li { margin: 4px 0; }
+  .result code { background: var(--panel2); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+  .result blockquote { border-left: 3px solid var(--teal); padding-left: 12px; color: var(--muted); margin: 8px 0; }
   .result table { border-collapse: collapse; margin: 10px 0; width: 100%; }
   .result th, .result td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; font-size: 14px; }
+  .result th { color: var(--teal); }
 
-  .score-ring { font-size: 44px; font-weight: 700; color: var(--accent); }
-  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; margin-left: 8px; vertical-align: middle; }
-  .pill.critical { background: #3a2020; color: var(--bad); }
-  .pill.important { background: #3a3220; color: var(--warn); }
-  .pill.nice-to-have { background: #203a28; color: var(--good); }
+  /* score ring */
+  .score-wrap { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .ring {
+    --p: 0; width: 118px; height: 118px; border-radius: 50%; flex-shrink: 0;
+    background:
+      radial-gradient(closest-side, var(--panel) 79%, transparent 80% 100%),
+      conic-gradient(var(--teal) 0deg, var(--accent) calc(var(--p)*3.6deg), var(--panel2) 0deg);
+    display: grid; place-items: center;
+  }
+  .ring span { font-size: 30px; font-weight: 700; color: var(--accent); }
+  .ring small { font-size: 11px; color: var(--muted); display: block; text-align: center; }
 
+  .pill {
+    display: inline-block; padding: 2px 11px; border-radius: 999px;
+    font-size: 12px; margin-left: 8px; vertical-align: middle; font-weight: 600;
+  }
+  .pill.critical { background: var(--pill-critical-bg); color: var(--bad); }
+  .pill.important { background: var(--pill-important-bg); color: var(--warn); }
+  .pill.nice-to-have { background: var(--pill-nice-bg); color: var(--good); }
+
+  .kw {
+    display: inline-block; background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 999px; padding: 3px 12px; margin: 3px 4px 3px 0; font-size: 13px;
+    color: var(--teal); transition: transform .12s ease;
+  }
+  .kw:hover { transform: scale(1.07); }
+
+  /* ---------- chat ---------- */
   .chatlog { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
-  .msg { max-width: 78%; padding: 12px 16px; border-radius: 14px; line-height: 1.55; font-size: 15px; }
-  .msg.user { align-self: flex-end; background: var(--accent); color: #14161d; }
-  .msg.assistant { align-self: flex-start; background: var(--panel); border: 1px solid var(--border); }
+  .msg {
+    max-width: 78%; padding: 12px 17px; border-radius: 16px;
+    line-height: 1.55; font-size: 15px; animation: fadein .3s ease;
+  }
+  .msg.user {
+    align-self: flex-end; border-bottom-right-radius: 4px;
+    background: linear-gradient(120deg, var(--accent), var(--accent-deep)); color: var(--on-accent);
+  }
+  .msg.assistant {
+    align-self: flex-start; border-bottom-left-radius: 4px;
+    background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .msg.assistant p + p { margin-top: 8px; }
+  .typing { display: inline-flex; gap: 5px; padding: 6px 2px; }
+  .typing i {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--muted);
+    animation: bounce 1.2s infinite;
+  }
+  .typing i:nth-child(2) { animation-delay: .18s; }
+  .typing i:nth-child(3) { animation-delay: .36s; }
+  @keyframes bounce { 0%,60%,100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-6px); opacity: 1; } }
   .chatrow { display: flex; gap: 10px; }
   .chatrow input { flex: 1; }
+  .suggestions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .suggestion {
+    border: 1px dashed var(--border); background: transparent; color: var(--muted);
+    border-radius: 999px; padding: 7px 14px; font-family: inherit; font-size: 13px; cursor: pointer;
+    transition: color .2s, border-color .2s, transform .15s ease;
+  }
+  .suggestion:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
 </style>
 </head>
 <body>
 <header>
   <h1>AI <em>Career Coach</em></h1>
   <p>Upload your resume, paste a job description, get grounded coaching.</p>
+  <button class="theme-toggle" id="theme-toggle" title="Switch theme">
+    <span class="icon" id="theme-icon">🌙</span><span id="theme-label">Dark</span>
+  </button>
 </header>
 
 <div class="layout">
   <aside class="sidebar">
-    <h2>1 · Your resume</h2>
+    <div class="step-label"><span class="step-num">1</span> Your resume</div>
     <div class="dropzone" id="dropzone">
+      <span class="dz-icon">📄</span>
       Drop your resume here or click to browse<br><small>(PDF, DOCX, or TXT)</small>
     </div>
     <input type="file" id="fileinput" accept=".pdf,.docx,.txt,.md" hidden>
 
-    <label for="jd">2 · Job description</label>
+    <div class="step-label"><span class="step-num">2</span> Job description</div>
     <textarea id="jd" placeholder="Paste the full job description here..."></textarea>
 
-    <label for="location">3 · Your location <span style="text-transform:none;font-weight:400">(optional)</span></label>
+    <div class="step-label"><span class="step-num">3</span> Your location <span style="text-transform:none;font-weight:400">(optional)</span></div>
     <input type="text" id="location" placeholder="e.g. Dallas, TX or Remote">
   </aside>
 
   <main class="main">
     <div class="tabs">
-      <button class="tab active" data-panel="analyze">Fit Analysis</button>
-      <button class="tab" data-panel="prep">Interview Prep</button>
-      <button class="tab" data-panel="salary">Salary Coach</button>
-      <button class="tab" data-panel="chat">Ask the Coach</button>
+      <button class="tab active" data-panel="analyze">🎯 Fit Analysis</button>
+      <button class="tab" data-panel="prep">🎤 Interview Prep</button>
+      <button class="tab" data-panel="salary">💰 Salary Coach</button>
+      <button class="tab" data-panel="chat">💬 Ask the Coach</button>
     </div>
 
     <section class="panel active" id="analyze">
@@ -113,9 +267,14 @@
     </section>
 
     <section class="panel" id="chat">
+      <div class="suggestions" id="suggestions">
+        <button class="suggestion">What should a senior GenAI engineer ask for in Texas?</button>
+        <button class="suggestion">How do I answer "tell me about yourself"?</button>
+        <button class="suggestion">Rewrite my summary to emphasize LLM work</button>
+      </div>
       <div class="chatlog" id="chatlog"></div>
       <div class="chatrow">
-        <input type="text" id="chatinput" placeholder="Ask anything — e.g. 'What should a senior GenAI engineer ask for in Texas?'">
+        <input type="text" id="chatinput" placeholder="Ask anything about your career, interviews, or salary...">
         <button class="runbtn" id="run-chat">Send</button>
       </div>
       <div class="status" id="status-chat"></div>
@@ -127,6 +286,22 @@
 let resumeText = "";
 const chatHistory = [];
 const $ = (id) => document.getElementById(id);
+
+// --- theme toggle (persists; defaults to OS preference) ---
+const root = document.documentElement;
+function applyTheme(theme) {
+  root.dataset.theme = theme;
+  $("theme-icon").textContent = theme === "dark" ? "☀️" : "🌙";
+  $("theme-label").textContent = theme === "dark" ? "Light" : "Dark";
+  localStorage.setItem("coach-theme", theme);
+}
+applyTheme(
+  localStorage.getItem("coach-theme") ||
+  (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+);
+$("theme-toggle").addEventListener("click", () =>
+  applyTheme(root.dataset.theme === "dark" ? "light" : "dark")
+);
 
 // --- tabs ---
 document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
@@ -145,7 +320,7 @@ dz.addEventListener("drop", e => { e.preventDefault(); dz.classList.remove("drag
 fi.addEventListener("change", () => { if (fi.files[0]) uploadResume(fi.files[0]); });
 
 async function uploadResume(file) {
-  dz.textContent = "Reading " + file.name + "...";
+  dz.innerHTML = '<span class="dz-icon">⏳</span>Reading ' + esc(file.name) + "...";
   const form = new FormData();
   form.append("file", file);
   try {
@@ -154,18 +329,21 @@ async function uploadResume(file) {
     if (!res.ok) throw new Error(data.detail || "Upload failed");
     resumeText = data.text;
     dz.classList.add("loaded");
-    dz.innerHTML = "&#10003; " + file.name + "<br><small>" + data.chars.toLocaleString() + " characters extracted</small>";
+    dz.innerHTML = '<span class="dz-icon">✅</span>' + esc(file.name) + "<br><small>" + data.chars.toLocaleString() + " characters extracted</small>";
   } catch (err) {
     dz.classList.remove("loaded");
-    dz.textContent = "Error: " + err.message + " — click to retry";
+    dz.innerHTML = '<span class="dz-icon">⚠️</span>' + esc(err.message) + " — click to retry";
   }
 }
 
-// --- shared request helper ---
-async function callApi(path, body, statusEl, btn, workingMsg) {
+// --- shared request helper with rotating status messages ---
+async function callApi(path, body, statusEl, btn, workingMsgs) {
   btn.disabled = true;
   statusEl.className = "status";
-  statusEl.textContent = workingMsg;
+  let i = 0;
+  const showMsg = () => statusEl.innerHTML = esc(workingMsgs[i % workingMsgs.length]) + '<span class="dots"></span>';
+  showMsg();
+  const rotator = setInterval(() => { i++; showMsg(); }, 5000);
   try {
     const res = await fetch(path, {
       method: "POST",
@@ -181,6 +359,7 @@ async function callApi(path, body, statusEl, btn, workingMsg) {
     statusEl.textContent = err.message;
     return null;
   } finally {
+    clearInterval(rotator);
     btn.disabled = false;
   }
 }
@@ -196,30 +375,56 @@ $("run-analyze").addEventListener("click", async () => {
   const st = $("status-analyze");
   if (!inputsOk(st)) return;
   const data = await callApi("/api/analyze", { resume_text: resumeText, jd_text: $("jd").value },
-    st, $("run-analyze"), "Analyzing your fit — this takes a minute or two...");
+    st, $("run-analyze"), [
+      "Reading your resume line by line",
+      "Cross-examining the job description",
+      "Hunting for keyword gaps an ATS would flag",
+      "Weighing the evidence for every skill claim",
+    ]);
   if (!data) return;
   const pills = { critical: "critical", important: "important", "nice-to-have": "nice-to-have" };
   $("out-analyze").innerHTML = `
     <div class="result">
-      <div class="score-ring">${data.match_score}<span style="font-size:20px;color:var(--muted)">/100 fit</span></div>
-      <p style="margin-top:10px">${esc(data.verdict)}</p>
-      <h3>Skills you can prove</h3>
+      <div class="score-wrap">
+        <div class="ring" id="score-ring"><div><span id="score-num">0</span><small>/100 fit</small></div></div>
+        <p style="flex:1;min-width:240px">${esc(data.verdict)}</p>
+      </div>
+      <h3>✅ Skills you can prove</h3>
       <ul>${data.matched_skills.map(s => `<li><strong>${esc(s.skill)}</strong> — ${esc(s.evidence)}</li>`).join("")}</ul>
-      <h3>Gaps to close or reframe</h3>
+      <h3>🧗 Gaps to close or reframe</h3>
       <ul>${data.missing_skills.map(s => `<li><strong>${esc(s.skill)}</strong><span class="pill ${pills[s.importance] || ''}">${esc(s.importance)}</span><br>${esc(s.suggestion)}</li>`).join("")}</ul>
-      <h3>ATS keywords missing from your resume</h3>
-      <p>${data.keyword_gaps.map(esc).join(" · ")}</p>
-      <h3>Resume improvements for this application</h3>
+      <h3>🔍 ATS keywords missing from your resume</h3>
+      <p>${data.keyword_gaps.map(k => `<span class="kw">${esc(k)}</span>`).join("")}</p>
+      <h3>✍️ Resume improvements for this application</h3>
       <ul>${data.resume_improvements.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
     </div>`;
+  animateScore(data.match_score);
 });
+
+function animateScore(target) {
+  const ring = $("score-ring"), num = $("score-num");
+  let v = 0;
+  const step = () => {
+    v = Math.min(v + Math.max(1, Math.round(target / 40)), target);
+    num.textContent = v;
+    ring.style.setProperty("--p", v);
+    if (v < target) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 
 // --- interview prep ---
 $("run-prep").addEventListener("click", async () => {
   const st = $("status-prep");
   if (!inputsOk(st)) return;
   const data = await callApi("/api/interview-prep", { resume_text: resumeText, jd_text: $("jd").value },
-    st, $("run-prep"), "Building your personalized prep pack — usually 1–3 minutes...");
+    st, $("run-prep"), [
+      "Shortlisting the questions you're most likely to face",
+      "Mining your resume for STAR stories",
+      "Drafting personalized answer outlines",
+      "Finding your weak spots before the interviewer does",
+      "Almost there — polishing your prep pack",
+    ]);
   if (!data) return;
   $("out-prep").hidden = false;
   $("out-prep").innerHTML = marked.parse(data.markdown);
@@ -230,22 +435,33 @@ $("run-salary").addEventListener("click", async () => {
   const st = $("status-salary");
   if (!inputsOk(st)) return;
   const data = await callApi("/api/salary", { resume_text: resumeText, jd_text: $("jd").value, location: $("location").value },
-    st, $("run-salary"), "Pulling benchmarks and drafting your negotiation plan...");
+    st, $("run-salary"), [
+      "Searching the benchmark database",
+      "Placing you inside the market range",
+      "Choosing your anchor and walk-away numbers",
+      "Scripting the negotiation word for word",
+    ]);
   if (!data) return;
   $("out-salary").hidden = false;
   $("out-salary").innerHTML = marked.parse(data.markdown);
 });
 
 // --- chat ---
+document.querySelectorAll(".suggestion").forEach(b => b.addEventListener("click", () => {
+  $("chatinput").value = b.textContent;
+  sendChat();
+}));
+
 async function sendChat() {
   const input = $("chatinput"), st = $("status-chat");
   const text = input.value.trim();
   if (!text) return;
   input.value = "";
+  $("suggestions").style.display = "none";
   chatHistory.push({ role: "user", content: text });
-  renderChat();
+  renderChat(true);
   const data = await callApi("/api/chat", { history: chatHistory, resume_text: resumeText || null },
-    st, $("run-chat"), "Coach is thinking...");
+    st, $("run-chat"), ["Coach is thinking", "Checking the data", "Almost done"]);
   if (!data) { chatHistory.pop(); renderChat(); return; }
   chatHistory.push({ role: "assistant", content: data.reply });
   renderChat();
@@ -253,11 +469,11 @@ async function sendChat() {
 $("run-chat").addEventListener("click", sendChat);
 $("chatinput").addEventListener("keydown", e => { if (e.key === "Enter") sendChat(); });
 
-function renderChat() {
+function renderChat(waiting = false) {
   $("chatlog").innerHTML = chatHistory.map(m =>
     `<div class="msg ${m.role}">${m.role === "assistant" ? marked.parse(m.content) : esc(m.content)}</div>`
-  ).join("");
-  $("chatlog").lastElementChild?.scrollIntoView({ behavior: "smooth" });
+  ).join("") + (waiting ? '<div class="msg assistant"><span class="typing"><i></i><i></i><i></i></span></div>' : "");
+  $("chatlog").lastElementChild?.scrollIntoView({ behavior: "smooth", block: "end" });
 }
 
 function esc(s) {
