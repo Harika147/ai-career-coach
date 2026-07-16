@@ -73,4 +73,4 @@ The retrieval layer (`app/retrieval.py`) is a deliberately simple BM25 store —
 
 ## Disclaimer
 
-This tool provides general career-preparation guidance from an AI model over sample data. It is not financial, legal, or professional advice — verify salary figures against live sources before negotiating.
+This tool provides general career-preparation guidance from an AI model over sample data. It is not financial, legal, or professional advice, verify salary figures against live sources before negotiating.
