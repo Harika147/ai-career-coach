@@ -96,10 +96,11 @@ def analyze_gap(resume_text: str, jd_text: str) -> dict:
     """Structured resume-vs-JD gap analysis."""
     response = client.messages.create(
         model=MODEL,
-        max_tokens=8000,
+        max_tokens=5000,
         system=SYSTEM_PROMPT,
         output_config={
-            "format": {"type": "json_schema", "schema": GAP_ANALYSIS_SCHEMA}
+            "format": {"type": "json_schema", "schema": GAP_ANALYSIS_SCHEMA},
+            "effort": "medium",
         },
         messages=[
             {
@@ -107,7 +108,11 @@ def analyze_gap(resume_text: str, jd_text: str) -> dict:
                 "content": (
                     "Analyze how well this resume fits the job description.\n\n"
                     f"<resume>\n{resume_text}\n</resume>\n\n"
-                    f"<job_description>\n{jd_text}\n</job_description>"
+                    f"<job_description>\n{jd_text}\n</job_description>\n\n"
+                    "Be selective, not exhaustive — report only what changes the "
+                    "candidate's next action: the 6 strongest matched skills, the "
+                    "5 most consequential gaps, at most 10 missing ATS keywords, "
+                    "at most 5 resume improvements, and a verdict under 100 words."
                 ),
             }
         ],
@@ -121,8 +126,9 @@ def interview_prep(resume_text: str, jd_text: str) -> str:
     retrieved = questions_store.search(f"{jd_text[:2000]}", k=15)
     with client.messages.stream(
         model=MODEL,
-        max_tokens=20000,
+        max_tokens=10000,
         thinking={"type": "adaptive"},
+        output_config={"effort": "medium"},
         system=SYSTEM_PROMPT,
         messages=[
             {
@@ -136,15 +142,17 @@ def interview_prep(resume_text: str, jd_text: str) -> str:
                     f"{format_rows(retrieved)}\n"
                     "</question_bank>\n\n"
                     "Produce, in Markdown:\n"
-                    "1. **The 12 most likely questions** for this specific role — "
+                    "1. **The 8 most likely questions** for this specific role — "
                     "adapt from the question bank where relevant and add "
                     "role-specific ones it misses.\n"
-                    "2. For each question, a **personalized answer outline** that "
-                    "uses real projects, metrics, and technologies from the "
-                    "candidate's resume (STAR format for behavioral questions).\n"
+                    "2. For each question, a **personalized answer outline** — "
+                    "at most 4 tight bullets that use real projects, metrics, and "
+                    "technologies from the candidate's resume (STAR format for "
+                    "behavioral questions). Outlines, not essays: give the "
+                    "candidate hooks to rehearse from, not scripts to memorize.\n"
                     "3. A short **'weak spots to rehearse'** section: the 3 areas "
-                    "where the candidate is most exposed, with talking points to "
-                    "defuse them.\n"
+                    "where the candidate is most exposed, one defusing talking "
+                    "point each.\n"
                     "4. **3 smart questions to ask the interviewer** based on the "
                     "job description."
                 ),
@@ -161,8 +169,9 @@ def salary_advice(resume_text: str, jd_text: str, location: str = "") -> str:
     retrieved = salary_store.search(query, k=10)
     with client.messages.stream(
         model=MODEL,
-        max_tokens=16000,
+        max_tokens=8000,
         thinking={"type": "adaptive"},
+        output_config={"effort": "medium"},
         system=SYSTEM_PROMPT,
         messages=[
             {
@@ -176,17 +185,16 @@ def salary_advice(resume_text: str, jd_text: str, location: str = "") -> str:
                     "<salary_benchmarks>\n"
                     f"{format_rows(retrieved)}\n"
                     "</salary_benchmarks>\n\n"
-                    "Produce, in Markdown:\n"
+                    "Keep the whole response under ~500 words — dense and "
+                    "actionable, no padding. Produce, in Markdown:\n"
                     "1. **Market range assessment** — where this candidate sits in "
-                    "the retrieved ranges given their experience, citing specific "
-                    "benchmark rows.\n"
+                    "the retrieved ranges, citing the 2-3 most relevant benchmark "
+                    "rows only.\n"
                     "2. **Recommended ask** — an anchor number, a walk-away "
-                    "number, and the reasoning.\n"
-                    "3. **Negotiation script** — exact phrasing for the "
-                    "compensation conversation, including how to respond to "
-                    "'what are your salary expectations?' and to a lowball offer.\n"
-                    "4. **Leverage points** — the candidate's strongest cards "
-                    "from their resume.\n"
+                    "number, one short paragraph of reasoning.\n"
+                    "3. **Negotiation script** — exact phrasing for 'what are "
+                    "your salary expectations?' and for a lowball offer.\n"
+                    "4. **Leverage points** — the candidate's 3 strongest cards.\n"
                     "5. A one-line disclaimer that the benchmark data is an "
                     "illustrative sample."
                 ),
@@ -223,13 +231,18 @@ def search_interview_questions(query: str) -> str:
 CHAT_SYSTEM = SYSTEM_PROMPT + (
     "\n\nYou are in an ongoing coaching chat. Use the search tools whenever "
     "salary numbers or interview questions would strengthen your answer. Keep "
-    "responses focused and conversational — this is a chat, not a report."
+    "responses focused and conversational — this is a chat, not a report. "
+    "Stay under ~200 words unless the user explicitly asks for more depth."
 )
+
+MAX_CHAT_TURNS = 8  # only the most recent turns are sent, to bound token cost
 
 
 def coach_chat(history: list[dict], resume_text: str | None) -> str:
     """Multi-turn coach chat. `history` is a list of {role, content} dicts."""
-    messages = list(history)
+    messages = list(history[-MAX_CHAT_TURNS:])
+    if messages and messages[0].get("role") != "user":
+        messages = messages[1:]  # history must start with a user turn
     if resume_text:
         messages.insert(
             0,
@@ -243,7 +256,8 @@ def coach_chat(history: list[dict], resume_text: str | None) -> str:
         )
     runner = client.beta.messages.tool_runner(
         model=MODEL,
-        max_tokens=8000,
+        max_tokens=4000,
+        output_config={"effort": "medium"},
         system=CHAT_SYSTEM,
         tools=[search_salary_benchmarks, search_interview_questions],
         messages=messages,
